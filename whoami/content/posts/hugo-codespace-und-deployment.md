@@ -20,7 +20,7 @@ hugo mod tidy
 Zum Testen der Website startet man den Hugo-Entwicklungsserver mit:
 
 ```sh
-hugo server -D --bind 0.0.0.0 --port 1313
+hugo server -D --bind 0.0.0.0 --port 1313 --baseURL / --appendPort=false
 ```
 
 Die Optionen haben folgende Bedeutung:
@@ -32,8 +32,24 @@ Die Optionen haben folgende Bedeutung:
 - `--bind 0.0.0.0` macht den Server innerhalb des Codespaces erreichbar. Eine
   Bind-Adresse wie `127.0.0.1` wäre nur innerhalb des Codespaces erreichbar.
 - `--port 1313` verwendet den üblichen Hugo-Port.
+- `--baseURL / --appendPort=false` verhindert absolute Asset-URLs mit
+  `localhost:1313`. Die CSS- und JavaScript-URLs bleiben dadurch relativ und
+  funktionieren auch über die weitergeleitete Codespaces-Adresse.
 
 Der Server bleibt im Terminal aktiv. Zum Beenden genügt `Ctrl+C`.
+
+Für eine zusätzliche Vorschau unter der Codespaces-Adresse kann im
+Hugo-Verzeichnis ein zweiter Server auf Port 1314 gestartet werden:
+
+```sh
+./hugo_server_pub_dev.sh 1314
+```
+
+Das Script verwendet die Codespaces-Adresse automatisch als `baseURL`; der
+Port steht dabei im Hostnamen (zum Beispiel `codespace-name-1314...`), nicht
+als `:1314` am Ende der URL. Der Port muss in der VS-Code-Ansicht **Ports**
+weitergeleitet sein. Das Script rendert in den Arbeitsspeicher, damit die
+beiden Server nicht dieselben Ausgabedateien überschreiben.
 
 ## Port zum lokalen Rechner weiterleiten
 
